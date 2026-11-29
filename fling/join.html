@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a Fairway Fling game</title>
+<style>
+  body { margin:0; font-family:-apple-system, BlinkMacSystemFont, "Avenir Next", sans-serif;
+         background:linear-gradient(#5BB4EC,#DDF1FB 60%,#79C458 60%); min-height:100vh; color:#1C2B24; }
+  .card { max-width:360px; margin:12vh auto 0; background:#fff; border-radius:22px; padding:28px 24px;
+          box-shadow:0 6px 24px rgba(15,42,26,.18); text-align:center; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .code { font-size:34px; letter-spacing:6px; font-weight:800; margin:14px 0; color:#2E9E55; }
+  a.btn { display:block; margin:12px 0; padding:15px; border-radius:14px; text-decoration:none;
+          font-weight:700; font-size:18px; color:#fff; background:#2E9E55; }
+  a.alt { background:#2D7FD3; }
+  p { color:#52635A; font-size:15px; line-height:1.4; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>⛳️ Fairway Fling</h1>
+  <p>You've been invited to a Clubhouse game.</p>
+  <div class="code" id="code">-----</div>
+  <a class="btn" id="open" href="#">Open in Fairway Fling</a>
+  <a class="btn alt" href="https://diceygamessupport.github.io/">Get the app</a>
+  <p>Already have it? Tap "Open". Or open Fairway Fling → Clubhouse → Join with Code and type the code above.</p>
+</div>
+<script>
+  var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5);
+  document.getElementById("code").textContent = code || "-----";
+  var link = "fairwayfling://join/" + code;
+  document.getElementById("open").href = link;
+  if (code) { setTimeout(function () { location.href = link; }, 300); }
+</script>
+</body>
+</html>
