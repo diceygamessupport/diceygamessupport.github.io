@@ -40,7 +40,9 @@
   .brand:hover { text-decoration: none; }
   .links { display: flex; gap: 26px; font-size: 13px; }
   .links a { color: var(--text); opacity: .85; }
-  @media (max-width: 560px) { .links { gap: 16px; } .links .hide-s { display: none; } }
+  .links a { white-space: nowrap; }
+  @media (max-width: 860px) { .links { gap: 16px; } }
+  @media (max-width: 560px) { .links { gap: 14px; } .links .hide-s { display: none; } }
 
   section { padding: 110px 22px; }
   .wrap { max-width: 980px; margin: 0 auto; }
@@ -142,8 +144,8 @@
   <div class="nav-in">
     <a class="brand" href="#top"><img src="icon.webp" alt="">Dicey Games</a>
     <div class="links">
-      <a href="#golf">Dicey Golf</a>
-      <a href="#baseball">Dicey Baseball</a>
+      <a href="#golf" class="hide-s">Dicey Golf</a>
+      <a href="#baseball" class="hide-s">Dicey Baseball</a>
       <a href="fling/">Fairway Fling</a>
       <a href="#support">Support</a>
       <a href="privacy.html">Privacy</a>
